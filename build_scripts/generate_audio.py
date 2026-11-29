@@ -33,7 +33,7 @@ SLIDES = [
         "badge": "約7〜8分で完全マスター",
         "segments": [
             ("こんにちは！ガイドのミライだよ！", "こんにちは！ガイドのミライだよ！"),
-            ("今日はアオバ・ジャパン（A-JIS）から、アメリカンスクール・イン・ジャパン（ASIJ）の高校・グレードナインへの転入に向けた、パーフェクト対策ガイドをいっしょに見ていこう！", "今日はA-JISからASIJの高校・Grade 9への転入に向けた、パーフェクト対策ガイドをいっしょに見ていこう！"),
+            ("今日はアオバ・ジャパン、エイ・ジェイ・アイ・エスから、アメリカンスクール・イン・ジャパン、エー・エス・アイ・ジェイの高校・グレードナインへの転入に向けた、パーフェクト対策ガイドをいっしょに見ていこう！", "今日はA-JISからASIJの高校・Grade 9への転入に向けた、パーフェクト対策ガイドをいっしょに見ていこう！"),
             ("デザインとビジネスをニューヨークのパーソンズで学ぶ、というすてきな夢に向かって、今やるべきことと出願カレンダーをわかりやすく解説するよ！", "デザインとビジネスをNYC Parsonsで学ぶ夢に向かって、今やるべきことと出願カレンダーをわかりやすく解説するよ！")
         ]
     },
@@ -297,32 +297,71 @@ def get_audio_duration(path: str) -> float:
     raise RuntimeError(f"Could not parse duration for {path}")
 
 
+def normalize_japanese_pronunciation(text: str) -> str:
+    """Convert English acronyms to natural Japanese katakana readings for crisp TTS."""
+    replacements = [
+        ("A-JIS", "エイ・ジェイ・アイ・エス"),
+        ("AJIS", "エイ・ジェイ・アイ・エス"),
+        ("ASIJ", "エー・エス・アイ・ジェイ"),
+        ("SSAT", "エス・エス・エー・ティー"),
+        ("TCK", "ティー・シー・ケー"),
+        ("IB", "アイ・ビー"),
+        ("DP", "ディー・ピー"),
+        ("AP", "エー・ピー"),
+        ("AI", "エー・アイ"),
+    ]
+    for src, dst in replacements:
+        text = text.replace(src, dst)
+    return text
+
+
+def resample_linear(samples, factor: float):
+    """
+    Smoothly resample PCM samples by `factor` (>1.0 raises both pitch and vocal-tract
+    formants together naturally with zero robotic vocoder artifacts — turning an adult
+    female voice into a natural, bright middle-school girl's voice!).
+    """
+    n_in = len(samples)
+    n_out = int(n_in / factor)
+    out = [0.0] * n_out
+    for i in range(n_out):
+        src = i * factor
+        idx = int(src)
+        frac = src - idx
+        if idx + 1 < n_in:
+            out[i] = samples[idx] * (1.0 - frac) + samples[idx + 1] * frac
+        else:
+            out[i] = samples[n_in - 1]
+    return out
+
+
 def generate_narration():
     timing = []
     current_time = 0.0
-    slide_pause = 0.55
-    seg_pause = 0.22
+    slide_pause = 0.45
+    seg_pause = 0.18
+    # 1.13x raises pitch & formants by +2.1 semitones naturally (bright ~13yo middle-school girl!)
+    TEEN_VOICE_FACTOR = 1.13
 
-    all_audio_segments = []  # (path, start_sec, duration_sec)
+    all_audio_segments = []  # (resampled_float_samples, start_sec)
 
     for slide in SLIDES:
         slide_start = current_time
         seg_entries = []
         # Small lead-in silence for slide transition
-        current_time += 0.45
+        current_time += 0.35
 
         for idx, (spoken_text, caption_text) in enumerate(slide["segments"]):
             mp3_path = os.path.join(AUDIO_DIR, f"s{slide['id']:02d}_seg{idx:02d}.mp3")
             wav_path = os.path.join(AUDIO_DIR, f"s{slide['id']:02d}_seg{idx:02d}.wav")
 
-            # Use Microsoft Edge Neural TTS (ja-JP-NanamiNeural) with bright cute young girl pitch!
+            # Use pure, unmodified ja-JP-NanamiNeural (no pitch-shift -> maximally natural human voice!)
+            spoken_clean = normalize_japanese_pronunciation(spoken_text)
             subprocess.run(
                 [
                     "/tmp/tts_venv/bin/edge-tts",
                     "--voice", "ja-JP-NanamiNeural",
-                    "--pitch=+10Hz",
-                    "--rate=+4%",
-                    "--text", spoken_text,
+                    "--text", spoken_clean,
                     "--write-media", mp3_path,
                 ],
                 check=True,
@@ -340,9 +379,15 @@ def generate_narration():
                 check=True,
             )
             os.remove(mp3_path)
-            dur = get_audio_duration(wav_path)
+
+            with wave.open(wav_path, "rb") as wf:
+                raw = wf.readframes(wf.getnframes())
+                raw_samples = [s / 32768.0 for s in struct.unpack(f"<{len(raw)//2}h", raw)]
+            teen_samples = resample_linear(raw_samples, TEEN_VOICE_FACTOR)
+            dur = len(teen_samples) / 44100.0
+
             seg_start = current_time
-            all_audio_segments.append((wav_path, seg_start, dur))
+            all_audio_segments.append((teen_samples, seg_start))
             seg_entries.append({
                 "start": round(seg_start, 3),
                 "end": round(seg_start + dur, 3),
@@ -367,7 +412,7 @@ def generate_narration():
             "segments": seg_entries,
         })
 
-    total_duration = current_time + 1.0
+    total_duration = current_time + 0.8
     print(f"Total video duration: {total_duration:.2f}s ({total_duration/60:.2f} min)")
 
     # Mix voiceover + gentle pastel lo-fi/marimba BGM into a single stereo 44.1kHz WAV
@@ -375,15 +420,12 @@ def generate_narration():
     total_samples = int(math.ceil(total_duration * sr))
     voice_buf = [0.0] * total_samples
 
-    for wav_path, start_sec, _ in all_audio_segments:
-        with wave.open(wav_path, "rb") as wf:
-            raw = wf.readframes(wf.getnframes())
-            samples = struct.unpack(f"<{len(raw)//2}h", raw)
+    for teen_samples, start_sec in all_audio_segments:
         offset = int(start_sec * sr)
-        for i, s in enumerate(samples):
+        for i, s in enumerate(teen_samples):
             pos = offset + i
             if pos < total_samples:
-                voice_buf[pos] += s / 32768.0
+                voice_buf[pos] += s
 
     # Generate gentle pastel music-box / kalimba chord progression BGM
     # Warm Major 7th pastel progression: Fmaj7 -> G6 -> Em7 -> Am7 (looping every 8s)

@@ -246,6 +246,7 @@
       <div class="nav-links">
         <a href="#video">🎬 解説ビデオ</a>
         <a href="#calendar">📅 出願カレンダー</a>
+        <a href="#apply-links">🔗 願書・SSAT申込み</a>
         <a href="#checklist">✅ チェックリスト</a>
         <a href="#tests">📝 テスト＆書類</a>
         <a href="#story">🎨 志望ストーリー</a>
@@ -286,8 +287,8 @@
       </div>
       <div class="video-box">
         <video id="guideVideo" controls preload="metadata" poster="assets/mirai_welcome.png">
-          <source src="video/asij_prep_guide.mp4" type="video/mp4" />
-          お使いのブラウザは動画再生に対応していません。<a href="video/asij_prep_guide.mp4">こちらからMP4をダウンロード</a>してください。
+          <source src="video/asij_prep_guide.mp4?v=4" type="video/mp4" />
+          お使いのブラウザは動画再生に対応していません。<a href="video/asij_prep_guide.mp4?v=4">こちらからMP4をダウンロード</a>してください。
         </video>
         <div class="chapters" id="chapterButtons">
           <span style="font-size:0.84rem;font-weight:700;color:var(--muted);align-self:center;margin-right:4px;">チャプター移動：</span>
@@ -401,6 +402,61 @@
           <div class="cal-header c-sky"><span>8月中旬</span><span>祝・入学！🎉</span></div>
           <div class="cal-body">
             <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br><strong>新学年オリエンテーション＆Grade 9 登校スタート！</strong>夢のParsonsへ羽ばたこう！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL LINKS & APPLICATION STEPS -->
+    <section id="apply-links">
+      <div class="sec-head">
+        <div class="sec-icon">🔗</div>
+        <div>
+          <h2>公式リンク＆申込みの段取り（ASIJ願書・SSATテスト）</h2>
+          <p class="sec-sub">ここから直接、ASIJの願書ポータルとSSATテスト申込みページへアクセスできるよ！</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- ASIJ Application Portal -->
+        <div class="card" style="border-color: var(--lav-300);">
+          <h3>🏫 ASIJ 願書提出の段取り＆公式リンク</h3>
+          <ol style="padding-left:20px; margin-bottom:16px; font-size:0.93rem;">
+            <li style="margin-bottom:6px;"><strong>Inquiry Form（問い合わせ）送信</strong>：まずASIJ公式Admissionsページから家族情報・志望学年を登録＆調布キャンパスツアーを予約。</li>
+            <li style="margin-bottom:6px;"><strong>Veracrossポータル開設</strong>：11月中旬に願書受付が始まると案内メールが届くので、アカウントを作成。</li>
+            <li style="margin-bottom:6px;"><strong>オンライン願書＆書類提出</strong>：願書入力・保護者ステートメント・英文成績表・推薦状3通の依頼・エッセイ・テストスコアをすべてVeracross上で提出！</li>
+          </ol>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="https://www.asij.ac.jp/admissions" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;">
+              🌐 ASIJ公式 Admissions（出願・ツアー案内）↗
+            </a>
+            <a href="https://portals.veracross.com/asij/admissions" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:center;">
+              📝 ASIJ Admissions Portal（Veracross 願書提出）↗
+            </a>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:10px;">
+            ※出願や枠の確認メール窓口：<a href="mailto:enroll@asij.ac.jp" style="color:var(--lav-600);font-weight:700;">enroll@asij.ac.jp</a>
+          </p>
+        </div>
+
+        <!-- SSAT Registration -->
+        <div class="card" style="border-color: var(--coral-500);">
+          <h3 style="color:var(--coral-500);">✏️ SSATテスト申込みの5ステップ＆公式リンク</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">※A-JISで直近18ヶ月以内のMAP/ISAスコアが<strong>ない場合のみ</strong>申込みます</p>
+          <ol style="padding-left:20px; margin-bottom:16px; font-size:0.93rem;">
+            <li style="margin-bottom:5px;"><strong>保護者アカウント作成</strong>：下のSSAT Family Portalで<strong>必ず「Parent/Guardianアカウント」</strong>を作成（生徒アカウントでは申込不可！）。</li>
+            <li style="margin-bottom:5px;"><strong>テスト登録開始</strong>：ログイン後 <code>Manage My SSAT</code> → <code>Register for SSAT</code> をクリックし、生徒情報と <strong>Upper Level（Gr.8–11対象）</strong> を選択。</li>
+            <li style="margin-bottom:5px;"><strong>受験形式を選択</strong>：①プロメトリック会場（御茶ノ水等・日時柔軟） ②都内インター校等の土曜会場受験 ③SSAT at Home（※自宅受験は居住国条件あり、日本からはプロメトリック／会場受験が確実）。</li>
+            <li style="margin-bottom:5px;"><strong>受験料の支払い＆日時確定</strong>：決済後、<code>My Tests</code> の予約リンクから希望の日時・会場を確定！</li>
+            <li style="margin-bottom:5px;"><strong>スコア送付先にASIJを指定</strong>：スコア送付には1〜2週間かかるため、<strong>12月前半までの受験</strong>が安全！</li>
+          </ol>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="https://portal.ssat.org" target="_blank" rel="noopener noreferrer" class="btn btn-coral" style="justify-content:center;">
+              🚀 SSAT公式 申込みポータル（portal.ssat.org）↗
+            </a>
+            <a href="https://www.admission.org" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:center; border-color:var(--coral-500); color:var(--coral-500);">
+              📘 SSAT公式サイト（テスト概要・日程確認）↗
+            </a>
           </div>
         </div>
       </div>

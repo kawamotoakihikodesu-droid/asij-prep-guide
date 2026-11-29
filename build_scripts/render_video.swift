@@ -390,7 +390,7 @@ func main() throws {
         AVVideoWidthKey: width,
         AVVideoHeightKey: height,
         AVVideoCompressionPropertiesKey: [
-            AVVideoAverageBitRateKey: 210_000,
+            AVVideoAverageBitRateKey: 185_000,
             AVVideoMaxKeyFrameIntervalKey: 150,
             AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel
         ]
