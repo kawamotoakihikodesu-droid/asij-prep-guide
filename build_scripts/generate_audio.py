@@ -312,27 +312,34 @@ def generate_narration():
         current_time += 0.45
 
         for idx, (spoken_text, caption_text) in enumerate(slide["segments"]):
-            aiff_path = os.path.join(AUDIO_DIR, f"s{slide['id']:02d}_seg{idx:02d}.aiff")
+            mp3_path = os.path.join(AUDIO_DIR, f"s{slide['id']:02d}_seg{idx:02d}.mp3")
             wav_path = os.path.join(AUDIO_DIR, f"s{slide['id']:02d}_seg{idx:02d}.wav")
 
-            # Use Kyoko at a bright, lively explainer pace (235 wpm -> ~8.5 min total)
+            # Use Microsoft Edge Neural TTS (ja-JP-NanamiNeural) with bright cute young girl pitch!
             subprocess.run(
-                ["say", "-v", "Kyoko", "-r", "235", "-o", aiff_path, spoken_text],
+                [
+                    "/tmp/tts_venv/bin/edge-tts",
+                    "--voice", "ja-JP-NanamiNeural",
+                    "--pitch=+10Hz",
+                    "--rate=+4%",
+                    "--text", spoken_text,
+                    "--write-media", mp3_path,
+                ],
                 check=True,
             )
-            # Convert to 44100Hz 16-bit mono PCM WAV
+            # Convert MP3 to 44100Hz 16-bit mono PCM WAV
             subprocess.run(
                 [
                     "afconvert",
                     "-f", "WAVE",
                     "-d", "LEI16@44100",
                     "-c", "1",
-                    aiff_path,
+                    mp3_path,
                     wav_path,
                 ],
                 check=True,
             )
-            os.remove(aiff_path)
+            os.remove(mp3_path)
             dur = get_audio_duration(wav_path)
             seg_start = current_time
             all_audio_segments.append((wav_path, seg_start, dur))
@@ -442,13 +449,13 @@ def generate_narration():
         wf.setframerate(sr)
         wf.writeframes(out_bytes)
 
-    # Convert to AAC M4A for fast muxing
+    # Convert to lightweight 64kbps AAC M4A for fast muxing and <25MB GitHub upload
     subprocess.run(
         [
             "afconvert",
             "-f", "m4af",
             "-d", "aac",
-            "-b", "128000",
+            "-b", "64000",
             mixed_wav,
             mixed_m4a,
         ],
