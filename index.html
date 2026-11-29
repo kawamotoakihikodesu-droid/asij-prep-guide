@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-JIS → ASIJ 転入パーフェクトガイド｜ミライちゃんと学ぶGrade 9合格ロードマップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaff;
+      --lav-100: #f3eeff;
+      --lav-300: #c5b3f2;
+      --lav-600: #7c5cd6;
+      --coral-100: #fff0f4;
+      --coral-500: #e86b8a;
+      --mint-100: #ebfaf6;
+      --mint-600: #2f9e86;
+      --sky-100: #eef6ff;
+      --sky-600: #3d82d6;
+      --ink: #2c2640;
+      --muted: #665e80;
+      --card: #ffffff;
+      --radius: 22px;
+      --shadow: 0 10px 28px rgba(124, 92, 214, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      background: linear-gradient(180deg, #f8f3ff 0%, #fff8fa 45%, #f4fbf9 100%);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    /* Nav */
+    .topnav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--lav-100);
+      padding: 10px 20px;
+    }
+    .topnav-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1.05rem; color: var(--lav-600); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.88rem;
+      padding: 6px 13px; border-radius: 999px; background: var(--lav-100); transition: 0.2s;
+    }
+    .nav-links a:hover { background: var(--lav-600); color: #fff; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #f5efff 0%, #fff0f6 55%, #eefaf6 100%);
+      border: 3px solid #ffffff;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .hero-badge {
+      display: inline-block; background: var(--coral-500); color: #fff;
+      font-weight: 700; font-size: 0.85rem; padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 3.4vw, 2.35rem); font-weight: 900; line-height: 1.35; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      border: none; cursor: pointer; font-family: inherit; font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--lav-600); color: #fff; box-shadow: 0 6px 16px rgba(124, 92, 214, 0.28); }
+    .btn-primary:hover { transform: translateY(-2px); background: #6747c2; }
+    .btn-coral { background: var(--coral-500); color: #fff; box-shadow: 0 6px 16px rgba(232, 107, 138, 0.25); }
+    .btn-coral:hover { transform: translateY(-2px); background: #d65576; }
+    .btn-soft { background: #fff; color: var(--lav-600); border: 2px solid var(--lav-300); }
+    .btn-soft:hover { background: var(--lav-100); }
+
+    .hero-char {
+      text-align: center; background: #fff; border-radius: 26px; padding: 14px 14px 18px;
+      border: 3px solid var(--lav-300); box-shadow: 0 12px 24px rgba(124, 92, 214, 0.12);
+    }
+    .hero-char img { width: 100%; max-width: 270px; height: auto; border-radius: 18px; display: block; margin: 0 auto 8px; }
+    .char-bubble {
+      background: var(--lav-100); color: var(--lav-600); font-weight: 700; font-size: 0.88rem;
+      padding: 8px 14px; border-radius: 14px; display: inline-block;
+    }
+
+    /* Section */
+    section { margin-bottom: 48px; scroll-margin-top: 76px; }
+    .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .sec-icon {
+      width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+      font-size: 1.45rem; background: var(--lav-100); flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: 1.5rem; font-weight: 900; }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
+
+    /* Video Card */
+    .video-box {
+      background: #fff; border-radius: 26px; padding: 24px;
+      border: 3px solid var(--lav-300); box-shadow: var(--shadow);
+    }
+    .video-box video {
+      width: 100%; border-radius: 18px; background: #1e1830; display: block;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .chapters {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .chap-btn {
+      background: var(--lav-100); color: var(--ink); border: 1.5px solid var(--lav-300);
+      border-radius: 999px; padding: 6px 13px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: 0.15s;
+    }
+    .chap-btn:hover { background: var(--lav-600); color: #fff; border-color: var(--lav-600); }
+
+    /* Mirai Speech Banner */
+    .mirai-tip {
+      display: flex; align-items: center; gap: 18px;
+      background: #fff; border: 2.5px solid var(--coral-500); border-radius: 22px;
+      padding: 16px 20px; margin: 20px 0; box-shadow: 0 6px 18px rgba(232, 107, 138, 0.10);
+    }
+    .mirai-tip img { width: 82px; height: 82px; object-fit: cover; border-radius: 50%; border: 3px solid var(--coral-100); flex-shrink: 0; }
+    .mirai-tip strong { color: var(--coral-500); display: block; margin-bottom: 3px; }
+
+    /* Calendar Grid */
+    .cal-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 15px; border-radius: 999px; border: 2px solid var(--lav-300);
+      background: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit;
+    }
+    .pill.active { background: var(--lav-600); color: #fff; border-color: var(--lav-600); }
+
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 18px;
+    }
+    .cal-card {
+      background: #fff; border-radius: 22px; overflow: hidden;
+      border: 2.5px solid var(--lav-100); box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+    }
+    .cal-card.now { border-color: var(--coral-500); box-shadow: 0 12px 26px rgba(232, 107, 138, 0.20); }
+    .cal-header {
+      padding: 12px 16px; color: #fff; font-weight: 900; font-size: 1.02rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cal-header.c-lav { background: var(--lav-600); }
+    .cal-header.c-coral { background: var(--coral-500); }
+    .cal-header.c-mint { background: var(--mint-600); }
+    .cal-header.c-sky { background: var(--sky-600); }
+    .now-tag { background: #fff; color: var(--coral-500); font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; }
+    .cal-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .cal-item {
+      background: #faf8ff; border-radius: 12px; padding: 9px 12px; font-size: 0.9rem;
+      border-left: 4px solid var(--lav-300);
+    }
+    .cal-item.role-student { border-left-color: var(--coral-500); background: #fff7f9; }
+    .cal-item.role-parent { border-left-color: var(--sky-600); background: #f4f9ff; }
+    .cal-item.role-school { border-left-color: var(--mint-600); background: #f2fbf8; }
+    .role-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 8px;
+      border-radius: 999px; margin-bottom: 3px; background: rgba(0,0,0,0.06);
+    }
+
+    /* Checklist */
+    .progress-wrap {
+      background: #fff; border-radius: 22px; padding: 22px; border: 2.5px solid var(--mint-100);
+      box-shadow: var(--shadow);
+    }
+    .prog-bar-bg { height: 14px; background: var(--lav-100); border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
+    .prog-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--lav-600), var(--coral-500)); transition: width 0.3s; }
+    .check-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+      border-radius: 14px; background: #faf9ff; border: 1.5px solid var(--lav-100); cursor: pointer;
+    }
+    .check-item input { width: 20px; height: 20px; accent-color: var(--lav-600); margin-top: 2px; flex-shrink: 0; }
+    .check-item.done { opacity: 0.62; text-decoration: line-through; background: var(--mint-100); }
+
+    /* Info Cards & Tables */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: #fff; border-radius: var(--radius); padding: 22px;
+      border: 2px solid var(--lav-100); box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 900; color: var(--lav-600); margin-bottom: 10px; }
+    .card ul { padding-left: 20px; }
+    .card li { margin-bottom: 6px; font-size: 0.94rem; }
+    .tag-new {
+      display: inline-block; background: var(--coral-500); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+
+    table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); font-size: 0.92rem;
+    }
+    th { background: var(--lav-600); color: #fff; text-align: left; padding: 12px 14px; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--lav-100); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .story-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f4ff 100%);
+      border-left: 6px solid var(--lav-600); border-radius: 18px; padding: 18px 20px;
+      margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .story-card.s2 { border-left-color: var(--coral-500); }
+    .story-card.s3 { border-left-color: var(--mint-600); }
+    .story-card h4 { font-size: 1.05rem; margin-bottom: 6px; }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+      padding-top: 28px; border-top: 2px dashed var(--lav-300);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 24px 18px; }
+      .hero-cta { justify-content: center; }
+      .mirai-tip { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#top">✨ ASIJ 転入パーフェクトガイド</a>
+      <div class="nav-links">
+        <a href="#video">🎬 解説ビデオ</a>
+        <a href="#calendar">📅 出願カレンダー</a>
+        <a href="#checklist">✅ チェックリスト</a>
+        <a href="#tests">📝 テスト＆書類</a>
+        <a href="#story">🎨 志望ストーリー</a>
+        <a href="#interview">💬 面談＆追記</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="hero-badge">13歳・Grade 8 → ASIJ Grade 9（翌年8月入学）完全対策</span>
+        <h1>A-JISからASIJへ！<br>夢のParsonsにつながる<br>転入パーフェクトガイド ✨</h1>
+        <p>
+          ガイドキャラクターの<strong>ミライちゃん</strong>と一緒に、アメリカンスクール・イン・ジャパン（ASIJ）高校転入のルール、必要書類、標準学力テスト、最強エッセイ、そして月別の出願カレンダーまでまるごとマスターしよう！
+        </p>
+        <div class="hero-cta">
+          <a href="#video" class="btn btn-primary">▶ 解説ビデオを見る（約8分）</a>
+          <a href="calendar/asij_schedule.ics" download="asij_schedule.ics" class="btn btn-coral">📅 カレンダーに登録 (.ics)</a>
+          <a href="#checklist" class="btn btn-soft">✅ やることチェック</a>
+        </div>
+      </div>
+      <div class="hero-char">
+        <img src="assets/mirai_welcome.png" alt="ガイドのミライちゃん" />
+        <div class="char-bubble">「一歩ずつ進めば絶対だいじょうぶ！You've got this! ✨」</div>
+      </div>
+    </header>
+
+    <!-- VIDEO SECTION -->
+    <section id="video">
+      <div class="sec-head">
+        <div class="sec-icon">🎬</div>
+        <div>
+          <h2>ミライちゃんの受験対策 解説ビデオ</h2>
+          <p class="sec-sub">音声ナレーション＋字幕つき！気になるチャプターからすぐ再生できるよ</p>
+        </div>
+      </div>
+      <div class="video-box">
+        <video id="guideVideo" controls preload="metadata" poster="assets/mirai_welcome.png">
+          <source src="video/asij_prep_guide.mp4" type="video/mp4" />
+          お使いのブラウザは動画再生に対応していません。<a href="video/asij_prep_guide.mp4">こちらからMP4をダウンロード</a>してください。
+        </video>
+        <div class="chapters" id="chapterButtons">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--muted);align-self:center;margin-right:4px;">チャプター移動：</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR SECTION -->
+    <section id="calendar">
+      <div class="sec-head">
+        <div class="sec-icon">📅</div>
+        <div>
+          <h2>出願アクション＆年間スケジュール・カレンダー</h2>
+          <p class="sec-sub">東京在住者は「毎年11月開始 → 翌年8月入学」の定期サイクルが必須！誰が何をするかも色分けしたよ</p>
+        </div>
+      </div>
+
+      <div class="mirai-tip">
+        <img src="assets/mirai_calendar.png" alt="カレンダーを持つミライちゃん" />
+        <div>
+          <strong>ミライちゃんのワンポイント！</strong>
+          ASIJは決まった一斉締切がない<strong>「ローリング審査（書類が揃った人から順番に審査）」</strong>だよ！
+          11月中旬にポータル（Veracross）が開いたらすぐ動き出して、<strong>1月中旬の1学期成績表アップでフルセット完成</strong>させるのが合格の近道！
+        </div>
+      </div>
+
+      <div class="cal-controls">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">すべて表示</button>
+          <button class="pill" data-filter="student">👧 娘さんのアクション</button>
+          <button class="pill" data-filter="parent">👨‍👩‍👧 保護者のアクション</button>
+          <button class="pill" data-filter="school">🏫 A-JIS・学校関連</button>
+        </div>
+        <a href="calendar/asij_schedule.ics" download="asij_schedule.ics" class="btn btn-coral" style="padding:9px 18px;font-size:0.88rem;">
+          ⬇ Google / Appleカレンダーに一括追加 (.ics)
+        </a>
+      </div>
+
+      <div class="cal-grid" id="calendarGrid">
+        <!-- Oct - Early Nov -->
+        <div class="cal-card">
+          <div class="cal-header c-lav"><span>10月〜11月上旬</span><span>準備スタート</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>ASIJ公式サイトの「Inquiry Form」を送信＆調布キャンパスツアー予約</div>
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 A-JIS確認</span><br>直近18ヶ月以内の <strong>MAP Test / ISA</strong> スコアがあるか先生に最優先確認！</div>
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br>推薦状をお願いする先生3名（英語・数学・カウンセラー等）をリストアップ</div>
+          </div>
+        </div>
+
+        <!-- Mid - Late Nov (NOW) -->
+        <div class="cal-card now">
+          <div class="cal-header c-coral"><span>11月中旬〜下旬</span><span class="now-tag">★ 今ここ！</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br><strong>Veracrossポータル開設！</strong>アカウント作成・願書＆保護者ステートメント入力開始</div>
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 A-JIS依頼</span><br>先生3名へポータル経由で機密推薦状を依頼（冬休み前がベスト！）</div>
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br>学内MAP/ISAがない場合は<strong>SSATを即予約</strong>（TCK Workshopで対策開始！）</div>
+          </div>
+        </div>
+
+        <!-- Dec -->
+        <div class="cal-card">
+          <div class="cal-header c-mint"><span>12月</span><span>出願ラッシュ</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br><strong>生徒エッセイ（250〜500語）</strong>を清書して提出！SSAT受験も12月前半までに完了</div>
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 A-JIS書類</span><br>過去2学年分（Gr.6・Gr.7）の英文成績表＆標準テスト公式レポートをUP</div>
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>出願料（Application Fee）支払い・パスポート／顔写真のアップロード完了</div>
+          </div>
+        </div>
+
+        <!-- Jan -->
+        <div class="cal-card">
+          <div class="cal-header c-sky"><span>1月</span><span>フルセット完成！</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 A-JIS書類</span><br><strong>Gr.8 1学期最新成績表（Mid-Year Report Card）</strong>を追加アップロード！</div>
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>ポータルで「推薦状3通・テスト・成績表」がすべて受領済みか最終チェック</div>
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br>面談に備えて想定質問の練習＆デザイン作品ミニ・ポートフォリオ整理</div>
+          </div>
+        </div>
+
+        <!-- Feb -->
+        <div class="cal-card">
+          <div class="cal-header c-lav"><span>2月</span><span>面談・選考</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br>招待が来たら<strong>スクリーニング面談</strong>（調布キャンパス対面またはZoom）に参加！</div>
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>保護者面談（教育方針・英語での連携体制の確認）に対応</div>
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 日常キープ</span><br>A-JISの普段の授業・成績・出席をしっかりキープ（安心のプランB！）</div>
+          </div>
+        </div>
+
+        <!-- Late Feb - Mar -->
+        <div class="cal-card">
+          <div class="cal-header c-coral"><span>2月下旬〜3月</span><span>合否通知！</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br><strong>合否結果の通知スタート</strong>（2月下旬〜3月上旬より順次発表）</div>
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>合格オファー受諾・登録料（Registration Fee 約30万円等）納付</div>
+            <div class="cal-item role-school" data-role="school"><span class="role-badge">🏫 手続き</span><br>健康診断書＆予防接種記録の提出・A-JISへ正式な転校連絡</div>
+          </div>
+        </div>
+
+        <!-- Apr - Jul -->
+        <div class="cal-card">
+          <div class="cal-header c-mint"><span>4月〜7月</span><span>新生活準備</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-parent" data-role="parent"><span class="role-badge">👨‍👩‍👧 保護者</span><br>調布キャンパスの<strong>スクールバスルート確認</strong>＆朝の通学時間シミュレーション</div>
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br>Grade 9 の履修科目（Course Selection：Design Tech / Art 等）を選ぶ！</div>
+          </div>
+        </div>
+
+        <!-- Aug -->
+        <div class="cal-card">
+          <div class="cal-header c-sky"><span>8月中旬</span><span>祝・入学！🎉</span></div>
+          <div class="cal-body">
+            <div class="cal-item role-student" data-role="student"><span class="role-badge">👧 娘さん</span><br><strong>新学年オリエンテーション＆Grade 9 登校スタート！</strong>夢のParsonsへ羽ばたこう！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST SECTION -->
+    <section id="checklist">
+      <div class="sec-head">
+        <div class="sec-icon">✅</div>
+        <div>
+          <h2>家族で使える！出願アクション・チェックリスト</h2>
+          <p class="sec-sub">チェックした状態はこのブラウザに自動保存されるよ。100%を目指そう！</p>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>現在の達成度：<span id="progText">0 / 12 完了 (0%)</span></strong>
+          <button class="pill" id="resetChecklist" style="font-size:0.8rem;">リセット</button>
+        </div>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" id="progBar"></div></div>
+        <div class="check-list" id="checkListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY, DOCS & TESTS -->
+    <section id="tests">
+      <div class="sec-head">
+        <div class="sec-icon">📝</div>
+        <div>
+          <h2>基本ルール・必要書類・標準学力テスト完全まとめ</h2>
+          <p class="sec-sub">元の資料に加えて、見落としやすい重要項目（★追記）もまるごと整理したよ</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <h3>📌 4つの出願資格（国籍要件なし）</h3>
+          <ul>
+            <li><strong>東京在住者の転入制限【最重要】</strong>：学期途中（Mid-Year）の転入は不可。毎年11月開始の定期出願 → 翌年8月入学のみ対象。</li>
+            <li><strong>居住条件</strong>：ASIJ在学中、保護者と同居し東京都内（または通学圏内）に在住。</li>
+            <li><strong>保護者の英語力</strong>：保護者最低1名が学校と円滑に連携できる流暢な英語力（話す・読む・書く）。</li>
+            <li><strong>教育ニーズ</strong>：英語で学ぶ必然性（A-JIS在籍は大きな強み！）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📋 必要書類 6点セット＋見落とし厳禁<span class="tag-new">★追記</span></h3>
+          <ul>
+            <li><strong>基本6点</strong>：Veracrossオンライン願書／過去2年＋最新の英文成績表／推薦状3通（主要教科・カウンセラー）／生徒エッセイ／標準学力テスト／必要時の面談</li>
+            <li><strong>出願料（Application Fee）</strong>の支払い <span class="tag-new">追記</span></li>
+            <li><strong>パスポート・在留カード・顔写真</strong>のデータ <span class="tag-new">追記</span></li>
+            <li><strong>保護者ステートメント</strong>（家族の教育方針） <span class="tag-new">追記</span></li>
+            <li><strong>予防接種記録・健康診断書</strong>（入学手続き時に必須） <span class="tag-new">追記</span></li>
+            <li><strong>ミニ・デザインポートフォリオ（任意）</strong>：Parsons志望なら面接での最強アピール武器！ <span class="tag-new">追記</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mirai-tip" style="border-color: var(--sky-600);">
+        <img src="assets/mirai_study.png" alt="勉強するミライちゃん" />
+        <div>
+          <strong style="color:var(--sky-600);">標準テストの超重要ルール（英検・TOEFLはNG！）</strong>
+          まず<strong>A-JISで直近18ヶ月以内に MAP Test または ISA を受けているか</strong>を確認してね！あれば公式スコアレポートを提出するだけでOK。ない場合だけ外部で <strong>SSAT (Upper Level)</strong> を受けよう（スコア送付に1〜2週間かかるので12月前半までが安全）。対策は <strong>TCK Workshop</strong> のオンライン個別指導が心強いよ！
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>テスト名</th>
+              <th>試験内容</th>
+              <th>特徴・受験形態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MAP Test (NWEA)</strong><br><span style="color:var(--mint-600);font-weight:700;">★A-JIS確認最優先</span></td>
+              <td>Reading / Language Usage / Mathematics</td>
+              <td>学校単位で実施するアダプティブ型CBT。A-JISで過去18ヶ月以内に受けていれば公式レポート提出でOK！</td>
+            </tr>
+            <tr>
+              <td><strong>ISA (OECD/PISA準拠)</strong><br><span style="color:var(--mint-600);font-weight:700;">★A-JIS確認最優先</span></td>
+              <td>Mathematical Literacy / Reading / Writing</td>
+              <td>IB校・インター校で広く採用。MAP同様、現籍校の公式スコアを提出。</td>
+            </tr>
+            <tr>
+              <td><strong>SSAT (Upper Level)</strong><br><span style="color:var(--coral-500);font-weight:700;">Gr.8–11対象</span></td>
+              <td>Quantitative（数学2）／Reading／Verbal（類義語・類推）／Writing Sample</td>
+              <td>学内スコアがない場合に外部受験。①土曜の会場受験 ②プロメトリック（御茶ノ水等・日時柔軟） ③自宅オンライン（SSAT at Home）。語彙難易度が高め。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STORY & ESSAY -->
+    <section id="story">
+      <div class="sec-head">
+        <div class="sec-icon">🎨</div>
+        <div>
+          <h2>最強の合格ストーリー：IB（A-JIS）からASIJへ！</h2>
+          <p class="sec-sub">エッセイ＆面接でそのまま使える「NYC Parsons × ASIJ」3本柱の設計図</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <h4>🌟 柱① 明確なゴール（NYC Parsons：Design × Business）</h4>
+        <p>「私の将来の目標は、ニューヨークの <strong>Parsons（The New School）</strong> に進学し、デザイン思考とビジネス戦略（Strategic Design & Management）を融合させて社会課題を解決するクリエイティブ・リーダーになることです。」</p>
+      </div>
+      <div class="story-card s2">
+        <h4>🚀 柱② カリキュラムの柔軟性と専門性（IB DP vs. ASIJのAP・専門科目）</h4>
+        <p>「IB DPは6教科を均等に履修する素晴らしいカリキュラムですが、私の目指す道には高校段階からアート／デザインの実践と経済・ビジネスの理論をより深く柔軟に突き詰められる環境が必要です。ASIJでは <strong>AP Art and Design（2-D / 3-D）</strong>、<strong>AP Economics</strong>、<strong>Entrepreneurship（起業家精神）</strong> を自ら組み合わせて極められます。」</p>
+      </div>
+      <div class="story-card s3">
+        <h4>🏛️ 柱③ ASIJ独自の設備＆プログラム（具体名を出して本気度アピール！）</h4>
+        <p>「実社会の課題にデザイン思考で挑む <strong>IMPACT Program</strong>、最新設備の <strong>Creative Arts Design Center（CADC）</strong>・メイカースペース、高度な研究力を磨く <strong>AP Capstone</strong>、さらに企業連携のビジネスチャレンジなど、Parsonsでの学びに直結するスタジオ型環境に強く惹かれました。」</p>
+      </div>
+
+      <div class="card" style="background: var(--coral-100); border-color: var(--coral-500);">
+        <h3 style="color:var(--coral-500);">💡 エッセイを書くときの絶対ルール</h3>
+        <ul>
+          <li><strong>A-JIS（IB）を絶対に否定しない！</strong>「IBで学んだ探究型学習（Inquiry-based learning）が私の大切な土台。その土台の上に、高校ではアメリカ型の専門実践を重ねたい」という前向きなストーリーが最高に好印象！</li>
+          <li><strong>Show, don't tell!</strong>「デザインが好き」だけでなく、作品制作で工夫した具体的なエピソードを生き生きと描こう。</li>
+          <li><strong>自分の声（Voice）で書く</strong>：AI任せにせず自分で下書きし、ネイティブやTCK Workshopの講師とブラッシュアップ！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERVIEW & EXTRA TIPS -->
+    <section id="interview">
+      <div class="sec-head">
+        <div class="sec-icon">💬</div>
+        <div>
+          <h2>面談対策＆追記チェックポイント</h2>
+          <p class="sec-sub">1月下旬〜2月中旬のスクリーニング面談と、家族で確認しておきたいプラスα情報</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <h3>👧 生徒面談でよく聞かれる質問</h3>
+          <ul>
+            <li>A-JISでの学校生活（好きな授業やプロジェクトは？）</li>
+            <li>将来の目標や情熱（デザイン・ビジネス・創作活動）</li>
+            <li>なぜASIJに入りたい？入学したら挑戦したいクラブは？</li>
+            <li>チームで意見が割れたとき、どう解決する？</li>
+            <li><strong>★逆質問を2つ用意！</strong>「IMPACT Programではどんなデザイン系プロジェクトがありますか？」「CADCのスタジオは放課後も使えますか？」<span class="tag-new">追記</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>👨‍👩‍👧 保護者面談＆追記チェックリスト</h3>
+          <ul>
+            <li><strong>保護者面談</strong>：家庭の教育理念とASIJミッションの一致、家庭内の英語コミュニケーション環境の確認。</li>
+            <li><strong>調布キャンパス＆スクールバス</strong>：野川公園隣接の広大なキャンパス！事前にバス停と朝の通学時間を家族でシミュレーション。<span class="tag-new">追記</span></li>
+            <li><strong>費用の全体像</strong>：出願料・登録料（約30万円）・施設維持費・年間授業料・バス代を事前確認。<span class="tag-new">追記</span></li>
+            <li><strong>安心のプランB</strong>：A-JISの今学期の成績と出席を大切にキープすることが、ASIJ合格にも万が一のウェイトリスト対応にも最強の保険！<span class="tag-new">追記</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mirai-tip" style="border-color: var(--lav-600); background: linear-gradient(135deg, #fff, #f7f2ff);">
+        <img src="assets/mirai_celebrate.png" alt="応援するミライちゃん" />
+        <div>
+          <strong style="color:var(--lav-600); font-size:1.05rem;">さいごにミライちゃんから応援メッセージ！🎉</strong>
+          13歳の今から「デザイン × ビジネスで世界を変えたい！」という大きな夢を描けていること自体がすごい強みだよ！
+          今日まずは <strong>①A-JISでMAP/ISA確認 ②Veracross開設＆ツアー予約 ③夢ノートづくり</strong> の3つからスタートしよう。応援してるよ！You've got this! ✨
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>A-JIS → ASIJ Grade 9 転入パーフェクトガイド｜Created with ミライちゃん ✨</p>
+      <p style="margin-top:4px;font-size:0.8rem;">※出願要件・日程・費用は年度により変更される場合があるため、最新情報は必ずASIJ公式サイト（asij.ac.jp）およびVeracrossポータルをご確認ください。</p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Video chapter buttons (loaded dynamically from build/slides_timing.json if available, with fallback)
+    const defaultChapters = [
+      { id: 1, label: "01 はじめに", start: 0 },
+      { id: 2, label: "02 出願資格", start: 30 },
+      { id: 3, label: "03 選考のしくみ", start: 70 },
+      { id: 4, label: "04 必要書類＆追記", start: 110 },
+      { id: 5, label: "05 標準テスト攻略", start: 155 },
+      { id: 6, label: "06 エッセイの書き方", start: 215 },
+      { id: 7, label: "07 3本柱ストーリー", start: 260 },
+      { id: 8, label: "08 面談対策", start: 315 },
+      { id: 9, label: "09 カレンダー① 10〜1月", start: 360 },
+      { id: 10, label: "10 カレンダー② 2〜8月", start: 415 },
+      { id: 11, label: "11 通学・費用・プランB", start: 460 },
+      { id: 12, label: "12 最初の3アクション", start: 500 }
+    ];
+
+    const videoEl = document.getElementById("guideVideo");
+    const chapWrap = document.getElementById("chapterButtons");
+
+    function renderChapters(list) {
+      list.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "chap-btn";
+        btn.textContent = ch.label;
+        btn.addEventListener("click", () => {
+          videoEl.currentTime = ch.start;
+          videoEl.play().catch(() => {});
+        });
+        chapWrap.appendChild(btn);
+      });
+    }
+
+    fetch("video/chapters.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => renderChapters(data))
+      .catch(() => renderChapters(defaultChapters));
+
+    // 2. Calendar role filter
+    document.querySelectorAll(".filter-pills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".cal-item").forEach(item => {
+          item.style.display = (filter === "all" || item.dataset.role === filter) ? "block" : "none";
+        });
+      });
+    });
+
+    // 3. Interactive Checklist with localStorage
+    const checklistItems = [
+      "A-JISで過去18ヶ月以内のMAP Test / ISAスコアがあるか確認する",
+      "A-JISに過去2年分（Gr.6・Gr.7）の英文成績表を依頼する",
+      "ASIJ公式サイトのInquiry Form送信＆調布キャンパスツアー予約",
+      "Veracross出願ポータルのアカウント作成＆願書入力スタート",
+      "推薦状をお願いする先生3名（英語・数学・カウンセラー等）へ依頼送信",
+      "（MAP/ISAがない場合）SSATを予約・受験（12月前半まで目安）",
+      "生徒エッセイ（250〜500語）をParsons×ASIJの3本柱で完成＆提出",
+      "保護者ステートメント・パスポート・顔写真・出願料支払いを完了",
+      "1月にGr.8 1学期最新成績表（Mid-Year Report Card）を追加提出",
+      "デザイン作品ミニ・ポートフォリオ＆面談の逆質問2つを準備",
+      "調布キャンパスへのスクールバスルート＆通学時間をシミュレーション",
+      "合格後：登録料納付・健康診断書＆予防接種記録の提出"
+    ];
+
+    const STORAGE_KEY = "asij_prep_checklist_v1";
+    let checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const listWrap = document.getElementById("checkListContainer");
+
+    function updateProgress() {
+      const doneCount = checklistItems.filter((_, i) => checked[i]).length;
+      const pct = Math.round((doneCount / checklistItems.length) * 100);
+      document.getElementById("progText").textContent = `${doneCount} / ${checklistItems.length} 完了 (${pct}%)`;
+      document.getElementById("progBar").style.width = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      listWrap.innerHTML = "";
+      checklistItems.forEach((text, i) => {
+        const label = document.createElement("label");
+        label.className = "check-item" + (checked[i] ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!checked[i];
+        cb.addEventListener("change", () => {
+          checked[i] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+          label.classList.toggle("done", cb.checked);
+          updateProgress();
+        });
+        const span = document.createElement("span");
+        span.textContent = text;
+        label.appendChild(cb);
+        label.appendChild(span);
+        listWrap.appendChild(label);
+      });
+      updateProgress();
+    }
+
+    document.getElementById("resetChecklist").addEventListener("click", () => {
+      checked = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+    });
+
+    renderChecklist();
+  </script>
+</body>
+</html>

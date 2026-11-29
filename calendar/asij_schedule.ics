@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ASIJ Prep Guide//Mirai-chan Admission Calendar//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ASIJ Grade 9 転入出願カレンダー (2026-2027)
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VEVENT
+UID:asij-step1-20261130@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:【ASIJ準備】A-JISへMAP/ISAスコア＆過去2年分の英文成績表を確認
+DESCRIPTION:最優先アクション！直近18ヶ月以内のMAP TestまたはISAスコアがA-JISにあるか確認し、公式スコアレポートと過去2年分（Gr.6・Gr.7）の英文成績表を依頼する。推薦状をお願いする先生3名もリストアップ。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step2-20261202@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:【ASIJ出願】Veracrossポータル開設＆調布キャンパスツアー予約
+DESCRIPTION:ASIJ公式サイトのInquiry Form送信・Veracrossアカウント作成・オンライン願書入力スタート。調布キャンパスのオープンハウス／ツアーも予約。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step3-20261205@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:【ASIJ出願】A-JISの先生3名へポータル経由で推薦状依頼を送信
+DESCRIPTION:英語・数学など主要教科の先生やカウンセラー計3名へ、冬休み前に余裕を持ってVeracross経由で機密推薦状を依頼する。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step4-20261212@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【ASIJテスト】SSAT受験目安（A-JISにMAP/ISAスコアがない場合のみ）
+DESCRIPTION:公式スコア送付に1〜2週間かかるため、SSAT（Upper Level）を受験する場合は12月前半までに完了すると安全。プロメトリック会場またはSSAT at Homeも活用可能。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step5-20261220@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:【ASIJ出願】生徒エッセイ清書＆過去2年分の英文成績表・出願料提出
+DESCRIPTION:NYC Parsons（Design × Business）の夢を軸に、AP Art & Design / AP Economics / Entrepreneurship / IMPACT Program / CADC を盛り込んだ英文エッセイを提出！パスポート・顔写真・保護者ステートメントも完了。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step6-20270115@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:【ASIJ重要】Gr.8 1学期最新成績表（Mid-Year Report Card）提出→審査フルセット完成！
+DESCRIPTION:1学期の最新成績表が出たらすぐVeracrossへアップロード。推薦状3通・標準テストスコアの受領ステータスもポータルで最終確認！
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step7-20270201@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270215
+SUMMARY:【ASIJ選考】スクリーニングセッション／面談期間（招待が来た場合）
+DESCRIPTION:調布キャンパス対面またはZoom面談。自分のデザイン作品ミニ・ポートフォリオや逆質問2つ（IMPACT / CADC）を準備して笑顔で会話を楽しもう！
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step8-20270301@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270308
+SUMMARY:【ASIJ結果】合否通知スタート（2月下旬〜3月上旬より順次）
+DESCRIPTION:ローリング審査のため、最初の審査グループから順次結果が通知される。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step9-20270320@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:【ASIJ入学手続】合格オファー受諾・登録料（約30万円等）納付・健康書類提出
+DESCRIPTION:合格受諾手続き、登録料納付、予防接種記録・健康診断書の提出、A-JISへの正式な転校連絡を行う。
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step10-20270515@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:【ASIJ新生活準備】スクールバスルート確認・通学シミュレーション・履修科目選択
+DESCRIPTION:調布キャンパスまでのスクールバス停・乗車時間を確認し、Grade 9 の履修科目（Design Tech / Art / Economics等）を選ぶ！
+END:VEVENT
+BEGIN:VEVENT
+UID:asij-step11-20270816@asij-prep-guide
+DTSTAMP:20261129T130000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:【祝・入学！】ASIJ Grade 9 新学期オリエンテーション＆登校スタート！
+DESCRIPTION:いよいよアメリカンスクール・イン・ジャパン高校1年生（Grade 9）のスタート！夢のParsonsに向けて思い切り楽しもう！
+END:VEVENT
+END:VCALENDAR
